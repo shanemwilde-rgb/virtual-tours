@@ -15,7 +15,7 @@ index.html                         Directory of active tours
 assets/                            Shared styles, gallery, video, and scheduling scripts
 1301-s-1020-e/
   index.html                       Branded tour for social posts, QR codes, and direct links
-  config.js                        videoEmbedUrl, videoFileUrl, and virtualOpenHouseSlots
+  config.js                        Video URLs, scheduling times, and the branded lead gate
   images/                          Listing photographs
 mls/1301-s-1020-e/
   index.html                       Unbranded UtahRealEstate.com tour
@@ -46,6 +46,19 @@ videoFileUrl: "videos/walkthrough.mp4",
 `videoFileUrl` is resolved relative to `config.js`, so the same path works on the branded page and the unbranded page. Put the file in `1301-s-1020-e/videos/`. A direct `.mp4`, `.m4v`, `.webm`, or `.mov` address in `videoEmbedUrl` also plays as a file. YouTube and Vimeo links belong in `videoEmbedUrl`: watch, `youtu.be`, embed, shorts, `vimeo.com`, and `player.vimeo.com` links all work, including an unlisted Vimeo privacy hash. If both fields are set, `videoFileUrl` wins. Leave both empty until the film is ready.
 
 `virtualOpenHouseSlots` is the preferred-time list on the branded scheduling panel, lower on that page. The unbranded page ignores it. Add or rename entries in that array to change the choices.
+
+## Branded lead gate
+
+The branded page asks for a full name and email before the walkthrough plays. The unbranded page under `mls/` does not: it has no gate, and clicking **Virtual Tour** there still scrolls to the theater and plays.
+
+`leadGateEnabled`, `leadNotificationEmail`, and `leadWebhookUrl` are in `1301-s-1020-e/config.js`.
+
+- Leave `leadWebhookUrl` empty. The page then POSTs the lead to [FormSubmit](https://formsubmit.co) for `leadNotificationEmail` (`shane.wilde@engelvoelkers.com` by default). No API key is stored in the page. The first time FormSubmit sees that address, it sends a confirmation email; notifications start after that confirmation.
+- Paste a GoHighLevel Inbound Webhook URL into `leadWebhookUrl` to send the same lead (`name`, `email`, `listing`, `mlsNumber`, `pageUrl`, `submittedAt`) straight into GoHighLevel. A Zapier Catch Hook URL works the same way. When the webhook is set, the FormSubmit email is not used.
+- After a visitor submits, the browser stores an unlock flag for that listing slug. A later visit on the same browser opens the tour directly.
+- Set `leadGateEnabled` to `false` to turn the gate off on the branded page.
+
+The webhook address is visible in the page source, the same way any inbound webhook used from a browser is.
 
 ## Add a listing
 

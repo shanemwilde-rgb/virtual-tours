@@ -176,17 +176,35 @@
     return iframe;
   }
 
+  function gatePending() {
+    var gate = window.TourLeadGate;
+    return !!(gate && typeof gate.pending === "function" && gate.pending());
+  }
+
   function mountInitial() {
     var raw = chosenRaw();
     if (!raw || !frame) return;
     var file = asFile(raw);
     var embed = file ? "" : toEmbedUrl(raw);
+    if (!file && !embed) {
+      showUnplayable();
+      return;
+    }
+    if (gatePending()) {
+      revealReady();
+      return;
+    }
     if (file) ensureVideo(file);
-    else if (embed) ensureIframe(embed);
-    else showUnplayable();
+    else ensureIframe(embed);
   }
 
   function startTour() {
+    if (gatePending()) {
+      if (window.TourLeadGate && typeof window.TourLeadGate.open === "function") {
+        window.TourLeadGate.open(document.activeElement);
+      }
+      return;
+    }
     var section = document.getElementById("tour");
     if (section) {
       if (!section.hasAttribute("tabindex")) section.tabIndex = -1;
