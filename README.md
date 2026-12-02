@@ -15,7 +15,7 @@ index.html                         Directory of active tours
 assets/                            Shared styles, gallery, video, and scheduling scripts
 1301-s-1020-e/
   index.html                       Branded tour for social posts, QR codes, and direct links
-  config.js                        videoEmbedUrl and virtualOpenHouseSlots
+  config.js                        videoEmbedUrl, videoFileUrl, and virtualOpenHouseSlots
   images/                          Listing photographs
 mls/1301-s-1020-e/
   index.html                       Unbranded UtahRealEstate.com tour
@@ -29,15 +29,23 @@ Do not put mortgage interest rates or monthly payment figures on any page.
 
 ## Add a walkthrough video
 
-Edit `1301-s-1020-e/config.js` and set `videoEmbedUrl` to a YouTube or Vimeo link:
+The hero button on both tour pages is **Virtual Tour**. It scrolls to the theater under the hero and starts playback. Until a film is set, that same button opens the theater, which stays labeled for the on-demand tour.
+
+Edit `1301-s-1020-e/config.js`. Use one of these:
 
 ```js
 videoEmbedUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
+videoFileUrl: "",
 ```
 
-Watch links, `youtu.be` links, YouTube embed or shorts links, `vimeo.com` links, and `player.vimeo.com` links all work. An unlisted Vimeo privacy hash is kept when it is part of the URL. Leave the string empty until the film is ready. An empty value shows a still of the great room. Saving a link replaces that still with the player on both the branded page and the unbranded page.
+```js
+videoEmbedUrl: "",
+videoFileUrl: "videos/walkthrough.mp4",
+```
 
-`virtualOpenHouseSlots` is the preferred-time list on the branded scheduling panel. The unbranded page ignores it. Add or rename entries in that array to change the choices.
+`videoFileUrl` is resolved relative to `config.js`, so the same path works on the branded page and the unbranded page. Put the file in `1301-s-1020-e/videos/`. A direct `.mp4`, `.m4v`, `.webm`, or `.mov` address in `videoEmbedUrl` also plays as a file. YouTube and Vimeo links belong in `videoEmbedUrl`: watch, `youtu.be`, embed, shorts, `vimeo.com`, and `player.vimeo.com` links all work, including an unlisted Vimeo privacy hash. If both fields are set, `videoFileUrl` wins. Leave both empty until the film is ready.
+
+`virtualOpenHouseSlots` is the preferred-time list on the branded scheduling panel, lower on that page. The unbranded page ignores it. Add or rename entries in that array to change the choices.
 
 ## Add a listing
 

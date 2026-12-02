@@ -492,7 +492,31 @@ button {
 
 .hero-actions,
 .video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.2rem;
   margin-top: 1.25rem;
+}
+
+.hero-actions .btn-primary {
+  min-width: 11.5rem;
+  padding-inline: 1.6rem;
+}
+
+.hero-quiet {
+  color: #f7f4ef;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: underline;
+  text-decoration-color: rgba(228, 211, 180, 0.75);
+  text-underline-offset: 0.28em;
+  text-transform: uppercase;
+}
+
+.hero-quiet:hover {
+  color: var(--champagne-soft);
 }
 
 .onpage-bar {
@@ -531,7 +555,8 @@ button {
 }
 
 .video-frame img,
-.video-frame iframe {
+.video-frame iframe,
+.video-frame video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -544,11 +569,53 @@ button {
   object-fit: cover;
 }
 
-.video-note {
+.video-frame video {
+  background: #000;
+  object-fit: contain;
+}
+
+.video-frame.is-poster::after {
+  content: "On demand";
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(228, 211, 180, 0.75);
+  color: #f6f3ee;
+  background: rgba(12, 10, 9, 0.45);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.video-note,
+.video-status {
   max-width: 42rem;
   margin-top: 1rem;
   margin-bottom: 0;
   color: var(--ink-soft);
+}
+
+.theater {
+  background: #141210;
+  color: #f6f3ee;
+  border-top: 0;
+}
+
+.theater .kicker {
+  color: var(--champagne-soft);
+}
+
+.theater .video-note,
+.theater .video-status {
+  color: rgba(246, 243, 238, 0.78);
+}
+
+.theater.is-cued .video-frame {
+  outline: 2px solid var(--champagne-soft);
+  outline-offset: 8px;
 }
 
 .residence-top {

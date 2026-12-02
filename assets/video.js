@@ -1,14 +1,30 @@
 (function () {
   var frame = document.getElementById("walkthrough");
-  if (!frame) return;
+
+  function configBase() {
+    var scripts = document.getElementsByTagName("script");
+    for (var i = 0; i < scripts.length; i++) {
+      if (/\/config\.js(?:\?|#|$)/.test(scripts[i].src)) return scripts[i].src;
+    }
+    return document.baseURI;
+  }
+
+  function absoluteUrl(raw) {
+    var trimmed = typeof raw === "string" ? raw.trim() : "";
+    if (!trimmed) return "";
+    try {
+      return new URL(trimmed, configBase()).href;
+    } catch (error) {
+      return "";
+    }
+  }
 
   function toEmbedUrl(raw) {
-    if (typeof raw !== "string") return "";
-    var trimmed = raw.trim();
-    if (!trimmed) return "";
+    var absolute = absoluteUrl(raw);
+    if (!absolute) return "";
     var url;
     try {
-      url = new URL(trimmed);
+      url = new URL(absolute);
     } catch (error) {
       return "";
     }
@@ -57,38 +73,160 @@
     return embed;
   }
 
-  window.TourVideo = { toEmbedUrl: toEmbedUrl };
+  function asFile(raw) {
+    var absolute = absoluteUrl(raw);
+    if (!absolute) return "";
+    var url;
+    try {
+      url = new URL(absolute);
+    } catch (error) {
+      return "";
+    }
+    var sameHost = url.host === window.location.host;
+    if (url.protocol !== "https:" && !(url.protocol === "http:" && sameHost)) return "";
+    if (!/\.(mp4|m4v|webm|mov)$/i.test(url.pathname)) return "";
+    return url.href;
+  }
 
-  var config = window.TOUR_CONFIG || {};
-  var raw = typeof config.videoEmbedUrl === "string" ? config.videoEmbedUrl.trim() : "";
-  if (!raw) return;
+  function mimeFor(url) {
+    var path = url.split("?")[0].toLowerCase();
+    if (/\.webm$/.test(path)) return "video/webm";
+    if (/\.mov$/.test(path)) return "video/quicktime";
+    return "video/mp4";
+  }
 
-  var section = frame.closest("section") || document;
-  var heading = section.querySelector("[data-video-title]");
-  var embed = toEmbedUrl(raw);
+  function withAutoplay(embed) {
+    var url = new URL(embed);
+    url.searchParams.set("autoplay", "1");
+    url.searchParams.set("playsinline", "1");
+    if (url.hostname.indexOf("youtube") !== -1) url.searchParams.set("rel", "0");
+    return url.href;
+  }
 
-  if (!embed) {
-    if (heading) heading.textContent = "Video link needs a YouTube or Vimeo address";
+  function chosenRaw() {
+    var config = window.TOUR_CONFIG || {};
+    var fileField = typeof config.videoFileUrl === "string" ? config.videoFileUrl.trim() : "";
+    var embedField = typeof config.videoEmbedUrl === "string" ? config.videoEmbedUrl.trim() : "";
+    return fileField || embedField;
+  }
+
+  function sectionOfFrame() {
+    return (frame && frame.closest("section")) || document.getElementById("tour") || document;
+  }
+
+  function revealReady() {
+    var section = sectionOfFrame();
+    section.querySelectorAll("[data-video-soon]").forEach(function (node) {
+      node.hidden = true;
+    });
+    var heading = section.querySelector("[data-video-title]");
+    if (heading && heading.getAttribute("data-ready-title")) {
+      heading.textContent = heading.getAttribute("data-ready-title");
+    }
+  }
+
+  function showUnplayable() {
+    var section = sectionOfFrame();
+    var heading = section.querySelector("[data-video-title]");
     var note = section.querySelector(".video-note");
-    if (note) note.textContent = "This video address cannot be played here.";
-    return;
+    if (heading) heading.textContent = "This tour file cannot be played here";
+    if (note) {
+      note.hidden = false;
+      note.textContent = "Use a YouTube or Vimeo link, or an mp4, webm, or mov file.";
+    }
   }
 
-  var iframe = document.createElement("iframe");
-  iframe.src = embed;
-  iframe.title = frame.getAttribute("data-iframe-title") || "Video walkthrough";
-  iframe.allowFullscreen = true;
-  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
-  iframe.loading = "lazy";
-  frame.classList.remove("is-poster");
-  frame.classList.add("is-embed");
-  frame.replaceChildren(iframe);
+  function ensureVideo(file) {
+    var video = frame.querySelector("video");
+    if (video && video.getAttribute("data-src") === file) return video;
+    var poster = frame.querySelector("img");
+    video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.preload = "metadata";
+    video.setAttribute("data-src", file);
+    video.title = frame.getAttribute("data-iframe-title") || "Virtual tour";
+    if (poster && poster.getAttribute("src")) video.poster = poster.getAttribute("src");
+    var source = document.createElement("source");
+    source.src = file;
+    source.type = mimeFor(file);
+    video.appendChild(source);
+    frame.classList.remove("is-poster");
+    frame.classList.add("is-file");
+    frame.replaceChildren(video);
+    revealReady();
+    return video;
+  }
 
-  section.querySelectorAll("[data-video-soon]").forEach(function (node) {
-    node.hidden = true;
+  function ensureIframe(src) {
+    var iframe = frame.querySelector("iframe");
+    if (!iframe) {
+      iframe = document.createElement("iframe");
+      iframe.title = frame.getAttribute("data-iframe-title") || "Virtual tour";
+      iframe.allowFullscreen = true;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.classList.remove("is-poster");
+      frame.classList.add("is-embed");
+      frame.replaceChildren(iframe);
+      revealReady();
+    }
+    if (iframe.src !== src) iframe.src = src;
+    return iframe;
+  }
+
+  function mountInitial() {
+    var raw = chosenRaw();
+    if (!raw || !frame) return;
+    var file = asFile(raw);
+    var embed = file ? "" : toEmbedUrl(raw);
+    if (file) ensureVideo(file);
+    else if (embed) ensureIframe(embed);
+    else showUnplayable();
+  }
+
+  function startTour() {
+    var section = document.getElementById("tour");
+    if (section) {
+      if (!section.hasAttribute("tabindex")) section.tabIndex = -1;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      section.classList.add("is-cued");
+      if (typeof section.focus === "function") section.focus({ preventScroll: true });
+    }
+    if (!frame) return;
+    var raw = chosenRaw();
+    if (!raw) return;
+    var file = asFile(raw);
+    var embed = file ? "" : toEmbedUrl(raw);
+    if (file) {
+      var video = ensureVideo(file);
+      var pending = video.play();
+      if (pending && typeof pending.catch === "function") {
+        pending.catch(function () {
+          video.muted = true;
+          var retry = video.play();
+          if (retry && typeof retry.catch === "function") retry.catch(function () {});
+        });
+      }
+      return;
+    }
+    if (embed) ensureIframe(withAutoplay(embed));
+  }
+
+  window.TourVideo = {
+    toEmbedUrl: toEmbedUrl,
+    asFile: asFile,
+    start: startTour
+  };
+
+  mountInitial();
+
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-start-tour]");
+    if (!trigger) return;
+    event.preventDefault();
+    startTour();
   });
-  if (heading && heading.getAttribute("data-ready-title")) {
-    heading.textContent = heading.getAttribute("data-ready-title");
-  }
 })();
