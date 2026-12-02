@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lead-gate data-listing-slug="1301-s-1020-e" data-listing="1301 S 1020 E, Salem, UT 84653" data-listing-short="1301 S 1020 E" data-mls="2122249">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1c1916">
   <meta name="format-detection" content="telephone=no">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self' https: blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self' https: blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; base-uri 'none'; object-src 'none'">
   <title>1301 S 1020 E, Salem, Utah · Shane Wilde</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="images/01-hero.jpg">
@@ -61,8 +61,12 @@
       <div class="wrap">
         <p class="kicker">Anytime</p>
         <h2 id="tour-title" data-video-title data-ready-title="Virtual Tour">Virtual Tour</h2>
-        <div class="video-frame is-poster" id="walkthrough" data-iframe-title="Virtual tour of 1301 S 1020 E, Salem, Utah">
+        <div class="video-frame is-poster is-locked" id="walkthrough" data-iframe-title="Virtual tour of 1301 S 1020 E, Salem, Utah">
           <img src="images/03-great-room.jpg" alt="Vaulted great room with a loft overlook and seating arranged around a low table." width="1600" height="1067" decoding="async">
+          <button type="button" class="tour-lock" data-start-tour>
+            <span class="tour-lock-mark" aria-hidden="true"></span>
+            <span class="tour-lock-label">Virtual Tour</span>
+          </button>
         </div>
         <p class="video-note" data-video-soon>Walk the residence whenever you like. The film plays in this theater.</p>
         <p class="video-status" data-video-soon>Recording coming soon</p>
@@ -261,7 +265,30 @@
     </div>
   </footer>
 
+  <dialog class="lead-gate" id="lead-gate" aria-labelledby="lead-gate-title" aria-describedby="lead-gate-copy">
+    <form class="lead-gate-panel" id="lead-gate-form" novalidate>
+      <div class="lead-gate-top">
+        <p class="kicker">Private viewing</p>
+        <button type="button" class="lead-gate-close" data-lead-close>Close</button>
+      </div>
+      <h2 id="lead-gate-title">Start the virtual tour</h2>
+      <p class="lead-gate-copy" id="lead-gate-copy">Leave your name and email to begin the walkthrough of 1301 S 1020 E. You will not be asked again on this browser.</p>
+      <label class="field" for="lead-name">
+        Full Name
+        <input id="lead-name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="120" spellcheck="false" required>
+        <span class="lead-error" id="lead-name-error" hidden></span>
+      </label>
+      <label class="field" for="lead-email">
+        Email Address
+        <input id="lead-email" name="email" type="email" autocomplete="email" autocapitalize="none" inputmode="email" maxlength="254" spellcheck="false" required>
+        <span class="lead-error" id="lead-email-error" hidden></span>
+      </label>
+      <button class="btn btn-primary" type="submit">Start Virtual Tour</button>
+    </form>
+  </dialog>
+
   <script src="./config.js"></script>
+  <script src="../assets/lead-gate.js"></script>
   <script src="../assets/video.js"></script>
   <script src="../assets/gallery.js"></script>
   <script src="../assets/header.js"></script>

@@ -31,7 +31,9 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
-html.lightbox-open {
+html.lightbox-open,
+html.lead-gate-open,
+html.lead-gate-open body {
   overflow: hidden;
 }
 
@@ -590,6 +592,71 @@ button {
   text-transform: uppercase;
 }
 
+.video-frame.is-locked::after {
+  content: none;
+}
+
+.tour-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  border: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 9, 0.16), rgba(12, 10, 9, 0.22) 42%, rgba(12, 10, 9, 0.62));
+  color: #f6f3ee;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+}
+
+.tour-lock-mark {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid rgba(228, 211, 180, 0.9);
+  border-radius: 50%;
+  background: rgba(20, 18, 16, 0.4);
+}
+
+.tour-lock-mark::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 0.22rem;
+  border-style: solid;
+  border-width: 0.55rem 0 0.55rem 0.95rem;
+  border-color: transparent transparent transparent #f7f4ef;
+}
+
+.tour-lock-label {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(228, 211, 180, 0.75);
+  background: rgba(12, 10, 9, 0.5);
+}
+
+.tour-lock:hover .tour-lock-mark,
+.tour-lock:focus-visible .tour-lock-mark {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.tour-lock:focus-visible {
+  outline: 2px solid var(--champagne-soft);
+  outline-offset: -8px;
+}
+
 .video-note,
 .video-status {
   max-width: 42rem;
@@ -996,6 +1063,128 @@ button {
 .lightbox button:hover {
   border-color: var(--champagne-soft);
   color: var(--champagne-soft);
+}
+
+.lead-gate {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.lead-gate[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.lead-gate::backdrop {
+  background: rgba(18, 16, 14, 0.64);
+}
+
+.lead-gate-panel {
+  position: relative;
+  width: min(28rem, 100%);
+  max-height: 100%;
+  margin: 0;
+  padding: 1.7rem 1.5rem 1.45rem;
+  overflow: auto;
+  border: 0;
+  border-top: 3px solid var(--champagne);
+  background: var(--paper);
+  box-shadow: 0 28px 80px rgba(12, 10, 9, 0.42);
+}
+
+.lead-gate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lead-gate-top .kicker {
+  margin-bottom: 0;
+}
+
+.lead-gate-close {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.4rem -0.35rem -0.4rem 0;
+  padding: 0.4rem 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lead-gate-close:hover {
+  color: var(--ink);
+}
+
+.lead-gate h2 {
+  margin: 0.85rem 0 0.6rem;
+  font-size: clamp(2.2rem, 6vw, 2.95rem);
+}
+
+.lead-gate-copy {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.lead-gate .field {
+  margin-top: 1rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lead-gate .field input {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lead-gate .field input[aria-invalid="true"] {
+  border-color: var(--crimson);
+}
+
+.lead-gate input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--white) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+
+.lead-gate .lead-error {
+  color: var(--crimson);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.lead-gate .btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  white-space: normal;
 }
 
 @media (max-width: 420px) {

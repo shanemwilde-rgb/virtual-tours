@@ -2,10 +2,19 @@
    videoEmbedUrl: "", a YouTube or Vimeo link, or a direct .mp4 / .webm / .mov address.
    videoFileUrl: optional file path relative to this script, such as "videos/walkthrough.mp4".
    When both are set, videoFileUrl is used.
-   virtualOpenHouseSlots: preferred times on the scheduling panel. */
+   virtualOpenHouseSlots: preferred times on the scheduling panel.
+   leadGateEnabled: the branded page asks for a name and email before the tour plays.
+   The unbranded MLS page never shows that gate.
+   leadNotificationEmail: FormSubmit delivers the lead here when leadWebhookUrl is empty.
+   leadWebhookUrl: paste a GoHighLevel Inbound Webhook URL to send the lead straight
+   into GoHighLevel. A Zapier Catch Hook URL works the same way. Leave this empty
+   to email leadNotificationEmail instead. */
 window.TOUR_CONFIG = {
   videoEmbedUrl: "",
   videoFileUrl: "",
+  leadGateEnabled: true,
+  leadNotificationEmail: "shane.wilde@engelvoelkers.com",
+  leadWebhookUrl: "",
   virtualOpenHouseSlots: [
     {
       id: "weekday-afternoon",
