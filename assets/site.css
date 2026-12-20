@@ -33,7 +33,9 @@ html {
 
 html.lightbox-open,
 html.lead-gate-open,
-html.lead-gate-open body {
+html.walkthrough-open,
+html.lead-gate-open body,
+html.walkthrough-open body {
   overflow: hidden;
 }
 
@@ -272,15 +274,10 @@ button {
 }
 
 .tour-card h2 {
+  max-width: 100%;
   margin-bottom: 0.35rem;
   font-size: clamp(2.5rem, 7vw, 3.4rem);
   letter-spacing: -0.03em;
-}
-
-@media (min-width: 640px) {
-  .tour-card h2 {
-    white-space: nowrap;
-  }
 }
 
 .tour-list {
@@ -361,9 +358,14 @@ button {
   background: linear-gradient(to bottom, rgba(16, 14, 12, 0.62), rgba(16, 14, 12, 0));
 }
 
+.site-header .wordmark,
+.site-header .property-lockup {
+  min-width: 0;
+}
+
 .site-header .wordmark-name,
 .site-header .property-lockup {
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 4.4vw, 1.35rem);
 }
 
 .site-header .wordmark-firm,
@@ -594,6 +596,10 @@ button {
 
 .video-frame.is-locked::after {
   content: none;
+}
+
+.video-frame.is-slideshow {
+  cursor: pointer;
 }
 
 .tour-lock {
@@ -1061,6 +1067,150 @@ button {
 }
 
 .lightbox button:hover {
+  border-color: var(--champagne-soft);
+  color: var(--champagne-soft);
+}
+
+.walkthrough-show {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0c0a09;
+  color: #f6f3ee;
+}
+
+.walkthrough-show[open] {
+  display: block;
+}
+
+.walkthrough-show::backdrop {
+  background: #0c0a09;
+}
+
+.walkthrough-progress {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(247, 244, 239, 0.18);
+}
+
+.walkthrough-progress > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--champagne-soft);
+}
+
+.walkthrough-show.is-playing .walkthrough-progress > span {
+  animation: walkthrough-progress var(--walk-ms, 5s) linear forwards;
+}
+
+@keyframes walkthrough-progress {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.walkthrough-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.walkthrough-photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  background: #0c0a09;
+}
+
+.walkthrough-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding:
+    4.5rem
+    max(1.25rem, env(safe-area-inset-right))
+    max(1.25rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+  background: linear-gradient(to top, rgba(8, 7, 6, 0.9) 0%, rgba(8, 7, 6, 0.55) 48%, transparent 100%);
+  pointer-events: none;
+}
+
+.walkthrough-caption p,
+.walkthrough-count {
+  margin: 0;
+}
+
+.walkthrough-caption p {
+  max-width: 46rem;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.walkthrough-top {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding:
+    max(0.85rem, env(safe-area-inset-top))
+    max(0.85rem, env(safe-area-inset-right))
+    2.2rem
+    max(0.85rem, env(safe-area-inset-left));
+  background: linear-gradient(to bottom, rgba(8, 7, 6, 0.78), transparent);
+}
+
+.walkthrough-count {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.walkthrough-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.walkthrough-show button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(247, 244, 239, 0.45);
+  background: rgba(12, 10, 9, 0.45);
+  color: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.walkthrough-show button:hover {
   border-color: var(--champagne-soft);
   color: var(--champagne-soft);
 }

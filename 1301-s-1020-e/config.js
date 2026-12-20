@@ -2,6 +2,7 @@
    videoEmbedUrl: "", a YouTube or Vimeo link, or a direct .mp4 / .webm / .mov address.
    videoFileUrl: optional file path relative to this script, such as "videos/walkthrough.mp4".
    When both are set, videoFileUrl is used.
+   When both are empty, Virtual Tour plays the photograph walkthrough.
    virtualOpenHouseSlots: preferred times on the scheduling panel.
    leadGateEnabled: the branded page asks for a name and email before the tour plays.
    The unbranded MLS page never shows that gate.
